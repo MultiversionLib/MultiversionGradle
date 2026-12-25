@@ -6,7 +6,7 @@ With this - you can have just one branch.
 Has many helpful tools to automate building process for multiversioning.
 Works together with [Stonecutter](https://stonecutter.kikugie.dev).
 
-The project is still in very early development stage and currently is made for usage within Visor project and its addons only.
+The project is still in very early development stage and currently is optimized mostly for usage within Visor project and its addons. Although, it is planned to make from it a general solution for any Minecraft mod.
 
 ## Usage
 
@@ -36,12 +36,6 @@ dependencies {
     implementation files("../libs/multiversion-gradle-0.1.0.jar")
 }
 ```
-
-## Building
-
-`gradlew build` runs the tests and writes the jar to `build/libs/`. It needs JDK 25 installed; the plugin itself runs on Java 17+.
-
-The version is in build.gradle.
 
 ## Projects using it
 
