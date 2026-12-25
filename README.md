@@ -1,5 +1,7 @@
 # Multiversion Gradle
 
+[![JitPack](https://jitpack.io/v/MultiversionLib/MultiversionGradle.svg)](https://jitpack.io/#MultiversionLib/MultiversionGradle)
+
 Gradle plugin for mods that struggle supporting many mc versions at once with git branches for each.
 With this - you can have just one branch.
 
@@ -15,12 +17,16 @@ One jar holds two plugins:
 - `me.phoenixra.multiversion.settings` for settings.gradle
 - `me.phoenixra.multiversion` for stonecutter.gradle and build.gradle
 
-Put the jar of the version you want into `libs/` of your project and name it in settings.gradle, after `pluginManagement { }`:
+Add it from [JitPack](https://jitpack.io/#MultiversionLib/MultiversionGradle) in settings.gradle, after `pluginManagement { }`:
 
 ```groovy
 buildscript {
+    repositories {
+        mavenCentral()
+        maven { url = "https://jitpack.io" }
+    }
     dependencies {
-        classpath files("libs/multiversion-gradle-0.1.0.jar")
+        classpath "com.github.MultiversionLib:MultiversionGradle:{version}"
     }
 }
 plugins {
@@ -29,11 +35,15 @@ plugins {
 apply plugin: "me.phoenixra.multiversion.settings"
 ```
 
-If scripts in `buildSrc` apply the plugin, `buildSrc/build.gradle` needs the same jar:
+If scripts in `buildSrc` apply the plugin, `buildSrc/build.gradle` needs it too:
 
 ```groovy
+repositories {
+    mavenCentral()
+    maven { url = "https://jitpack.io" }
+}
 dependencies {
-    implementation files("../libs/multiversion-gradle-0.1.0.jar")
+    implementation "com.github.MultiversionLib:MultiversionGradle:{version}}"
 }
 ```
 
