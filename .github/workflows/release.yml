@@ -1,0 +1,62 @@
+name: Release build
+
+# The release tag has to be the version in build.gradle, e.g. 0.1.0
+# Check a jar with: gh attestation verify <jar> -R <owner>/<repo>
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to attach the jar to
+        type: string
+        required: true
+
+concurrency:
+  group: release-${{ github.event.release.tag_name || inputs.tag }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    uses: ./.github/workflows/build.yml
+    with:
+      ref: refs/tags/${{ github.event.release.tag_name || inputs.tag }}
+
+  attach:
+    name: Attach jar
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - name: Download the jar
+        uses: actions/download-artifact@v8
+        with:
+          pattern: '*.jar'
+          merge-multiple: true
+          path: jar
+
+      - name: Check that the tag is the version in build.gradle
+        run: |
+          if [ ! -f "jar/multiversion-gradle-$TAG.jar" ]; then
+            echo "::error::The tag is $TAG, but the version in build.gradle made $(ls jar)"
+            exit 1
+          fi
+
+      - name: Attest the jar
+        uses: actions/attest@v4
+        with:
+          subject-path: jar/*.jar
+
+      - name: Attach the jar to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" jar/*.jar --repo "$GITHUB_REPOSITORY" --clobber
