@@ -5,6 +5,8 @@
 Gradle plugin for mods that struggle supporting many mc versions at once with git branches for each.
 With this - you can have just one branch.
 
+Build your codebase for the latest version you support - plugin will do the rest for you.
+
 Has many helpful tools to automate building process for multiversioning.
 Works together with [Stonecutter](https://stonecutter.kikugie.dev).
 
